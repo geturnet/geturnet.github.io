@@ -1,659 +1,76 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Geturnet - Portal Berita Nasional, Teknologi, Bisnis, & Regional Terkini</title>
-    
-    <!-- Google Fonts & FontAwesome -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <meta name="description" content="Portal berita terpercaya Geturnet menyajikan informasi Terkini, Terpopuler, Bisnis, Teknologi, Bola, Otomotif, Regional Jakarta hingga Papua, serta Data Riset & Pengembangan AI.">
-    <meta name="keywords" content="Geturnet, Berita Terbaru, Bisnis, Teknologi, Bola, Otomotif, Regional Jakarta, Jabar, Jatim, Jateng, Riset AI">
-    <meta name="author" content="Redaksi Geturnet Ltd">
-    <link rel="canonical" href="https://geturnet.github.io/">
-    
-    <!-- Google AdSense Verification -->
-    <meta name="google-adsense-account" content="ca-pub-4549220738609468">
-    
-    <!-- Open Graph / Meta -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://geturnet.github.io/">
-    <meta property="og:title" content="Geturnet - Portal Berita Nasional & Teknologi">
-    <meta property="og:description" content="Informasi terupdate nasional, regional, bisnis, teknologi, dan riset AI.">
-    <meta property="og:image" content="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=1200&auto=format&fit=crop&q=80">
-    <meta property="og:site_name" content="Geturnet">
+<meta charset="UTF-8">
 
-    <style>
-        :root {
-            --primary-color: #d32f2f;
-            --primary-dark: #b71c1c;
-            --text-dark: #222222;
-            --text-gray: #666666;
-            --bg-light: #f9f9f9;
-            --border-color: #e0e0e0;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Inter', sans-serif;
-        }
-
-        body {
-            background-color: #ffffff;
-            color: var(--text-dark);
-            line-height: 1.6;
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 15px;
-        }
-
-        /* --- TOP BAR --- */
-        .top-bar {
-            background: #111111;
-            color: #fff;
-            font-size: 12px;
-            padding: 6px 0;
-        }
-
-        .top-bar-flex {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .social-icons a {
-            color: #fff;
-            margin-left: 12px;
-            transition: color 0.2s;
-        }
-
-        .social-icons a:hover {
-            color: var(--primary-color);
-        }
-
-        /* --- HEADER --- */
-        header {
-            background: #ffffff;
-            border-bottom: 1px solid var(--border-color);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-
-        .main-header {
-            padding: 15px 0;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .header-left {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .menu-toggle {
-            display: none;
-            font-size: 22px;
-            background: none;
-            border: none;
-            cursor: pointer;
-            color: var(--text-dark);
-        }
-
-        .logo {
-            font-size: 28px;
-            font-weight: 800;
-            color: var(--primary-color);
-            letter-spacing: -1px;
-        }
-
-        .logo span {
-            color: #111;
-        }
-
-        .search-box {
-            display: flex;
-            border: 1px solid var(--border-color);
-            border-radius: 4px;
-            overflow: hidden;
-        }
-
-        .search-box input {
-            padding: 8px 12px;
-            border: none;
-            outline: none;
-            font-size: 14px;
-            width: 250px;
-        }
-
-        .search-box button {
-            background: var(--primary-color);
-            color: white;
-            border: none;
-            padding: 0 15px;
-            cursor: pointer;
-        }
-
-        /* --- NAVIGATION --- */
-        nav {
-            background: var(--primary-color);
-        }
-
-        .nav-container {
-            display: flex;
-            align-items: center;
-        }
-
-        .nav-links {
-            display: flex;
-            list-style: none;
-            position: relative;
-            flex-wrap: wrap;
-        }
-
-        .nav-links li {
-            position: relative;
-        }
-
-        .nav-links li a {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            color: white;
-            padding: 10px 14px;
-            font-size: 13px;
-            font-weight: 600;
-            white-space: nowrap;
-            transition: background 0.2s;
-        }
-
-        .nav-links li a:hover {
-            background: var(--primary-dark);
-        }
-
-        /* Dropdown Menu */
-        .dropdown-menu {
-            position: absolute;
-            top: 100%;
-            left: 0;
-            background: #ffffff;
-            color: var(--text-dark);
-            min-width: 180px;
-            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
-            border-radius: 0 0 4px 4px;
-            list-style: none;
-            display: none;
-            z-index: 1100;
-        }
-
-        .dropdown-menu.show {
-            display: block;
-        }
-
-        .dropdown-menu li a {
-            color: var(--text-dark);
-            padding: 10px 15px;
-            font-weight: 500;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .dropdown-menu li a:hover {
-            background: var(--bg-light);
-            color: var(--primary-color);
-        }
-
-        .sidebar-close {
-            display: none;
-        }
-
-        .overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.5);
-            display: none;
-            z-index: 1500;
-        }
-
-        .overlay.active {
-            display: block;
-        }
-
-        /* --- MAIN LAYOUT --- */
-        .main-container {
-            display: grid;
-            grid-template-columns: 2.2fr 1fr;
-            gap: 30px;
-            margin: 30px auto;
-        }
-
-        .headline-main img {
-            width: 100%;
-            height: 400px;
-            object-fit: cover;
-            border-radius: 6px;
-        }
-
-        .category-tag {
-            display: inline-block;
-            background: var(--primary-color);
-            color: white;
-            font-size: 11px;
-            font-weight: 700;
-            padding: 3px 8px;
-            border-radius: 3px;
-            margin: 12px 0 8px 0;
-            text-transform: uppercase;
-        }
-
-        .headline-main h1 {
-            font-size: 26px;
-            font-weight: 700;
-            line-height: 1.3;
-            margin-bottom: 10px;
-        }
-
-        .meta-info {
-            font-size: 13px;
-            color: var(--text-gray);
-        }
-
-        .section-title {
-            font-size: 18px;
-            font-weight: 700;
-            border-left: 4px solid var(--primary-color);
-            padding-left: 10px;
-            margin: 30px 0 20px 0;
-            text-transform: uppercase;
-        }
-
-        .news-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
-        }
-
-        .news-card img {
-            width: 100%;
-            height: 150px;
-            object-fit: cover;
-            border-radius: 4px;
-        }
-
-        .news-card h3 {
-            font-size: 15px;
-            font-weight: 600;
-            margin: 8px 0;
-            line-height: 1.4;
-        }
-
-        /* SIDEBAR */
-        .sidebar-box {
-            background: var(--bg-light);
-            border: 1px solid var(--border-color);
-            padding: 20px;
-            border-radius: 6px;
-            margin-bottom: 30px;
-        }
-
-        .trending-item {
-            display: flex;
-            gap: 15px;
-            margin-bottom: 15px;
-            padding-bottom: 15px;
-            border-bottom: 1px solid var(--border-color);
-            align-items: flex-start;
-        }
-
-        .trending-num {
-            font-size: 24px;
-            font-weight: 800;
-            color: #ccc;
-            min-width: 25px;
-        }
-
-        .trending-item h4 {
-            font-size: 14px;
-            font-weight: 600;
-            line-height: 1.3;
-        }
-
-        /* FOOTER */
-        footer {
-            background: #111111;
-            color: #fff;
-            padding: 40px 0 20px 0;
-            margin-top: 50px;
-        }
-
-        .footer-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 30px;
-            margin-bottom: 30px;
-        }
-
-        .footer-col h3 {
-            font-size: 16px;
-            margin-bottom: 15px;
-            color: var(--primary-color);
-        }
-
-        .footer-col ul {
-            list-style: none;
-        }
-
-        .footer-col ul li {
-            margin-bottom: 8px;
-            font-size: 14px;
-            color: #aaa;
-        }
-
-        .footer-col ul li a:hover {
-            color: #fff;
-        }
-
-        .copyright {
-            text-align: center;
-            border-top: 1px solid #222;
-            padding-top: 20px;
-            font-size: 13px;
-            color: #777;
-        }
-
-        @media (max-width: 900px) {
-            .menu-toggle { display: block; }
-            .main-container { grid-template-columns: 1fr; }
-            .nav-links {
-                position: fixed;
-                top: 0;
-                left: -280px;
-                width: 280px;
-                height: 100vh;
-                background: #1a1a1a;
-                flex-direction: column;
-                padding-top: 60px;
-                transition: left 0.3s ease-in-out;
-                z-index: 2000;
-                overflow-y: auto;
-            }
-            .nav-links.active { left: 0; }
-            .nav-links li a { padding: 15px 20px; border-bottom: 1px solid #333; }
-            .sidebar-close {
-                display: block !important;
-                position: absolute;
-                top: 15px;
-                right: 20px;
-                font-size: 20px;
-                color: #fff;
-                background: none;
-                border: none;
-                cursor: pointer;
-            }
-            .dropdown-menu {
-                position: static;
-                box-shadow: none;
-                background: #252525;
-            }
-            .footer-grid { grid-template-columns: 1fr; }
-        }
-    </style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geturnet - Portal Berita Nasional, Teknologi, Bisnis, &amp; Regional Terkini</title>
+<meta name="description" content="Portal berita terpercaya Geturnet menyajikan informasi Terkini, Terpopuler, Bisnis, Teknologi, Bola, Otomotif, Regional Jakarta hingga Papua, serta Data Riset &amp; Pengembangan AI.">
+<meta name="keywords" content="Geturnet, berita terbaru, bisnis, teknologi, bola, otomotif, regional, riset AI">
+<meta name="author" content="Redaksi Geturnet Ltd">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#d32f2f">
+<link rel="canonical" href="https://geturnet.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23d32f2f'/%3E%3Ctext x='32' y='46' font-size='40' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'%3EG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<meta name="google-adsense-account" content="ca-pub-4549220738609468">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4549220738609468" crossorigin="anonymous"></script>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://geturnet.github.io/">
+<meta property="og:title" content="Geturnet - Portal Berita Nasional, Teknologi, Bisnis, &amp; Regional Terkini">
+<meta property="og:description" content="Portal berita terpercaya Geturnet menyajikan informasi Terkini, Terpopuler, Bisnis, Teknologi, Bola, Otomotif, Regional Jakarta hingga Papua, serta Data Riset &amp; Pengembangan AI.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=80">
+<meta property="og:site_name" content="Geturnet">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Geturnet - Portal Berita Nasional, Teknologi, Bisnis, &amp; Regional Terkini">
+<meta name="twitter:description" content="Portal berita terpercaya Geturnet menyajikan informasi Terkini, Terpopuler, Bisnis, Teknologi, Bola, Otomotif, Regional Jakarta hingga Papua, serta Data Riset &amp; Pengembangan AI.">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=80">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Geturnet", "url": "https://geturnet.github.io/", "inLanguage": "id-ID", "potentialAction": {"@type": "SearchAction", "target": "https://geturnet.github.io/cari.html?q={search_term_string}", "query-input": "required name=search_term_string"}, "publisher": {"@type": "Organization", "name": "Geturnet Ltd", "url": "https://geturnet.github.io/"}}</script>
+<script>try{var t=localStorage.getItem('gn_theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
 <body>
-
-    <div class="overlay" id="overlay"></div>
-
-    <!-- Top Bar -->
-    <div class="top-bar">
-        <div class="container top-bar-flex">
-            <div>Senin, 9 November 2026 | Geturnet Indonesia Newsroom</div>
-            <div class="social-icons">
-                <a href="#"><i class="fab fa-facebook-f"></i></a>
-                <a href="#"><i class="fab fa-twitter"></i></a>
-                <a href="#"><i class="fab fa-instagram"></i></a>
-                <a href="#"><i class="fab fa-youtube"></i></a>
-            </div>
-        </div>
-    </div>
-
-    <!-- Main Header -->
-    <header>
-        <div class="container main-header">
-            <div class="header-left">
-                <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
-                <a href="#" class="logo">GETUR<span>NET</span></a>
-            </div>
-            <div class="search-box">
-                <input type="text" placeholder="Cari berita atau data riset...">
-                <button><i class="fas fa-search"></i></button>
-            </div>
-        </div>
-
-        <!-- Navigation Menu -->
-        <nav>
-            <div class="container nav-container">
-                <ul class="nav-links" id="navLinks">
-                    <button class="sidebar-close" id="sidebarClose"><i class="fas fa-times"></i></button>
-                    
-                    <li><a href="#">Terkini</a></li>
-                    <li><a href="#">Terpopuler</a></li>
-                    <li><a href="#">Bisnis</a></li>
-                    <li><a href="#">Green</a></li>
-                    <li><a href="#">Tech</a></li>
-                    <li><a href="#">Bola</a></li>
-                    <li><a href="#">Sport</a></li>
-                    <li><a href="#">Lifestyle</a></li>
-                    <li><a href="#">Entertainment</a></li>
-                    <li><a href="#">Otomotif</a></li>
-                    <li><a href="#">Tekno</a></li>
-                    <li><a href="#">Health</a></li>
-                    <li><a href="#">Foto</a></li>
-                    <li><a href="#">Video</a></li>
-                    <li><a href="#">Opini</a></li>
-
-                    <!-- Dropdown Regional -->
-                    <li class="dropdown-container">
-                        <a href="#" class="dropdown-toggle">Regional <i class="fas fa-chevron-down" style="font-size: 10px;"></i></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="#">Jakarta</a></li>
-                            <li><a href="#">Jabar</a></li>
-                            <li><a href="#">Jatim</a></li>
-                            <li><a href="#">Jateng</a></li>
-                            <li><a href="#">Sumut</a></li>
-                            <li><a href="#">Banten</a></li>
-                            <li><a href="#">Sulsel</a></li>
-                            <li><a href="#">Bali</a></li>
-                            <li><a href="#">Sumsel</a></li>
-                            <li><a href="#">Jogja</a></li>
-                            <li><a href="#">Riau</a></li>
-                            <li><a href="#">Lampung</a></li>
-                            <li><a href="#">Kaltim</a></li>
-                            <li><a href="#">Kalbar</a></li>
-                            <li><a href="#">Sumbar</a></li>
-                            <li><a href="#">Bogor</a></li>
-                            <li><a href="#">Bekasi</a></li>
-                            <li><a href="#">Malang</a></li>
-                            <li><a href="#">Surakarta</a></li>
-                            <li><a href="#">Batam</a></li>
-                        </ul>
-                    </li>
-
-                    <!-- Dropdown Layanan & Lainnya -->
-                    <li class="dropdown-container">
-                        <a href="#" class="dropdown-toggle">Riset & AI <i class="fas fa-chevron-down" style="font-size: 10px;"></i></a>
-                        <ul class="dropdown-menu">
-                            <li><a href="#">Data Riset & Pengembangan AI</a></li>
-                            <li><a href="#">Media Monitoring</a></li>
-                            <li><a href="#">Generative Engine Optimization</a></li>
-                        </ul>
-                    </li>
-                </ul>
-            </div>
-        </nav>
-    </header>
-
-    <!-- Content Section -->
-    <div class="container main-container">
-        
-        <!-- Main Column -->
-        <main>
-            <div class="headline-main">
-                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80" alt="Headline">
-                <span class="category-tag">Tech & AI</span>
-                <h1>Transformasi Riset & Pengembangan AI di Indonesia Menyongsong Era Generative Engine Optimization</h1>
-                <div class="meta-info"><i class="far fa-clock"></i> 5 menit lalu • Oleh Redaksi Geturnet</div>
-                <p>Integrasi teknologi kecerdasan buatan kini merambah berbagai lini korporasi besar dan media nasional untuk mengoptimalkan jangkauan informasi digital secara real-time...</p>
-            </div>
-
-            <div class="section-title">Berita Terkini & Pilihan</div>
-            <div class="news-grid">
-                <div class="news-card">
-                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=500&q=80" alt="Bisnis">
-                    <span class="category-tag">Bisnis</span>
-                    <h3>Strategi Ekspansi Pasar Digital UMKM Melalui Platform Cloud Terintegrasi</h3>
-                    <div class="meta-info">1 jam lalu</div>
-                </div>
-                <div class="news-card">
-                    <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=500&q=80" alt="Green">
-                    <span class="category-tag">Green</span>
-                    <h3>Inisiatif Energi Terbarukan Perusahaan Teknologi Menuju Net Zero Emission</h3>
-                    <div class="meta-info">2 jam lalu</div>
-                </div>
-                <div class="news-card">
-                    <img src="https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=500&q=80" alt="Otomotif">
-                    <span class="category-tag">Otomotif</span>
-                    <h3>Pameran Otomotif Nasional Hadirkan Deretan Kendaraan Listrik Konsep Terbaru</h3>
-                    <div class="meta-info">3 jam lalu</div>
-                </div>
-                <div class="news-card">
-                    <img src="https://images.unsplash.com/photo-1526738549149-8e07eca6c147?auto=format&fit=crop&w=500&q=80" alt="Health">
-                    <span class="category-tag">Health</span>
-                    <h3>Inovasi Telemedicine Berbasis AI Mudahkan Akses Kesehatan Masyarakat</h3>
-                    <div class="meta-info">4 jam lalu</div>
-                </div>
-            </div>
-        </main>
-
-        <!-- Sidebar Column -->
-        <aside>
-            <div class="sidebar-box">
-                <div class="section-title" style="margin-top:0;">Terpopuler</div>
-                
-                <div class="trending-item">
-                    <div class="trending-num">1</div>
-                    <div>
-                        <span class="category-tag" style="margin-top:0;">Bola</span>
-                        <h4>Hasil Pertandingan Liga Domestik Akhir Pekan Ini: Sengit Menuju Puncak Klasemen</h4>
-                        <div class="meta-info">3 jam lalu</div>
-                    </div>
-                </div>
-
-                <div class="trending-item">
-                    <div class="trending-num">2</div>
-                    <div>
-                        <span class="category-tag" style="margin-top:0;">Tekno</span>
-                        <h4>Tips & Trik Optimalisasi Keamanan Data Perusahaan dari Ancaman Siber Modern</h4>
-                        <div class="meta-info">5 jam lalu</div>
-                    </div>
-                </div>
-
-                <div class="trending-item">
-                    <div class="trending-num">3</div>
-                    <div>
-                        <span class="category-tag" style="margin-top:0;">Lifestyle</span>
-                        <h4>Tren Desain Interior Minimalis Modern untuk Hunian Perkotaan Compact</h4>
-                        <div class="meta-info">7 jam lalu</div>
-                    </div>
-                </div>
-
-                <div class="trending-item">
-                    <div class="trending-num">4</div>
-                    <div>
-                        <span class="category-tag" style="margin-top:0;">Regional Jakarta</span>
-                        <h4>Pemprov DKI Perluas Jaringan Transportasi Publik Ramah Lingkungan</h4>
-                        <div class="meta-info">9 jam lalu</div>
-                    </div>
-                </div>
-            </div>
-        </aside>
-
-    </div>
-
-    <!-- Footer -->
-    <footer>
-        <div class="container footer-grid">
-            <div class="footer-col">
-                <h3 class="logo" style="color:#fff;">GETUR<span>NET</span></h3>
-                <p style="font-size:13px; color:#aaa; margin-top:10px;">Portal berita nasional dan teknologi terdepan menyajikan informasi aktual seputar bisnis, riset AI, regional, dan gaya hidup.</p>
-            </div>
-            <div class="footer-col">
-                <h3>Informasi Redaksi</h3>
-                <ul>
-                    <li><a href="#">Redaksi</a></li>
-                    <li><a href="#">Kontak</a></li>
-                    <li><a href="#">Tentang Kami</a></li>
-                    <li><a href="#">Karir</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h3>Kebijakan & Legalitas</h3>
-                <ul>
-                    <li><a href="#">Pedoman Media Siber</a></li>
-                    <li><a href="#">Kebijakan Privasi</a></li>
-                    <li><a href="#">Saran dan Kritik</a></li>
-                    <li><a href="#">Site Map</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="copyright">
-            &copy; 2026 Geturnet Ltd. All Rights Reserved.
-        </div>
-    </footer>
-
-    <!-- JavaScript Mobile Navigation & Dropdown -->
-    <script>
-        const menuToggle = document.getElementById('menuToggle');
-        const sidebarClose = document.getElementById('sidebarClose');
-        const navLinks = document.getElementById('navLinks');
-        const overlay = document.getElementById('overlay');
-
-        menuToggle.addEventListener('click', () => {
-            navLinks.classList.add('active');
-            overlay.classList.add('active');
-        });
-
-        function closeMenu() {
-            navLinks.classList.remove('active');
-            overlay.classList.remove('active');
-        }
-
-        sidebarClose.addEventListener('click', closeMenu);
-        overlay.addEventListener('click', closeMenu);
-
-        const dropdownToggles = document.querySelectorAll('.dropdown-toggle');
-        dropdownToggles.forEach(toggle => {
-            toggle.addEventListener('click', function(e) {
-                e.preventDefault();
-                const dropdownMenu = this.nextElementSibling;
-                dropdownMenu.classList.toggle('show');
-            });
-        });
-    </script>
-</body>
-</html>
+<div class="progress" id="progress"></div>
+<div id="google_translate_element" style="display:none"></div>
+<div class="overlay" id="overlay"></div>
+<div class="top-bar"><div class="container top-bar-flex">
+<div id="tanggal">Geturnet Indonesia Newsroom</div>
+<div class="top-tools"><select id="langSel" class="notranslate" translate="no" aria-label="Bahasa"><option value="id">Indonesia</option><option value="en">English</option><option value="ms">Melayu</option><option value="zh-CN">中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="ar">العربية</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="hi">हिन्दी</option></select><button class="icon-btn" id="themeBtn" aria-label="Mode gelap atau terang"><i class="fas fa-moon"></i></button></div>
+<div class="social-icons"><a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a><a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a><a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a><a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a></div>
+</div></div>
+<header>
+<div class="container main-header">
+<div class="header-left"><button class="menu-toggle" id="menuToggle" aria-label="Buka menu"><i class="fas fa-bars"></i></button><a href="index.html" class="logo notranslate" translate="no">GETUR<span>NET</span></a></div>
+<form class="search-box" id="searchForm" role="search"><input type="text" id="q" placeholder="Cari berita atau data riset..." aria-label="Cari"><button aria-label="Cari"><i class="fas fa-search"></i></button></form>
+</div>
+<nav><div class="container nav-container">
+<ul class="nav-links" id="navLinks">
+<li><button class="sidebar-close" id="sidebarClose" aria-label="Tutup menu"><i class="fas fa-times"></i></button></li>
+<li><a href="terkini/index.html">Terkini</a></li><li><a href="terpopuler/index.html">Terpopuler</a></li><li><a href="bisnis/index.html">Bisnis</a></li><li><a href="green/index.html">Green</a></li><li><a href="tech/index.html">Tech</a></li><li><a href="bola/index.html">Bola</a></li><li><a href="lifestyle/index.html">Lifestyle</a></li><li><a href="otomotif/index.html">Otomotif</a></li><li><a href="tekno/index.html">Tekno</a></li><li><a href="health/index.html">Health</a></li><li><a href="opini/index.html">Opini</a></li><li><a href="tools.html">Tools</a></li>
+<li class="dropdown-container"><a href="#" class="dropdown-toggle">Regional <i class="fas fa-chevron-down" style="font-size:10px"></i></a><ul class="dropdown-menu"><li><a href="regional/index.html">Semua Regional</a></li><li><a href="regional/index.html?wilayah=Jakarta">Jakarta</a></li><li><a href="regional/index.html?wilayah=Jabar">Jabar</a></li><li><a href="regional/index.html?wilayah=Jatim">Jatim</a></li><li><a href="regional/index.html?wilayah=Jateng">Jateng</a></li><li><a href="regional/index.html?wilayah=Sumut">Sumut</a></li><li><a href="regional/index.html?wilayah=Banten">Banten</a></li><li><a href="regional/index.html?wilayah=Sulsel">Sulsel</a></li><li><a href="regional/index.html?wilayah=Bali">Bali</a></li><li><a href="regional/index.html?wilayah=Sumsel">Sumsel</a></li><li><a href="regional/index.html?wilayah=Jogja">Jogja</a></li><li><a href="regional/index.html?wilayah=Riau">Riau</a></li><li><a href="regional/index.html?wilayah=Lampung">Lampung</a></li><li><a href="regional/index.html?wilayah=Kaltim">Kaltim</a></li><li><a href="regional/index.html?wilayah=Kalbar">Kalbar</a></li><li><a href="regional/index.html?wilayah=Sumbar">Sumbar</a></li><li><a href="regional/index.html?wilayah=Bogor">Bogor</a></li><li><a href="regional/index.html?wilayah=Bekasi">Bekasi</a></li><li><a href="regional/index.html?wilayah=Malang">Malang</a></li><li><a href="regional/index.html?wilayah=Surakarta">Surakarta</a></li><li><a href="regional/index.html?wilayah=Batam">Batam</a></li></ul></li>
+<li class="dropdown-container"><a href="#" class="dropdown-toggle">Riset &amp; AI <i class="fas fa-chevron-down" style="font-size:10px"></i></a><ul class="dropdown-menu"><li><a href="riset-ai.html">Data Riset & Pengembangan AI</a></li><li><a href="media-monitoring.html">Media Monitoring</a></li><li><a href="geo.html">Generative Engine Optimization</a></li></ul></li>
+</ul></div></nav>
+</header>
+<div class="container main-container"><main><div class="headline-main"><a href="tech/generative-engine-optimization-konten-di-jawaban-ai.html"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80" alt="Mengenal Generative Engine Optimization: Cara Konten Muncul di Jawaban AI" fetchpriority="high"></a><div class="hl-text"><span class="category-tag">Tech &amp; AI</span><h1><a href="tech/generative-engine-optimization-konten-di-jawaban-ai.html">Mengenal Generative Engine Optimization: Cara Konten Muncul di Jawaban AI</a></h1><div class="meta-info"><i class="far fa-clock"></i> 2 Des 2026 &bull; 1 menit baca &bull; Redaksi Geturnet</div><p>GEO adalah pendekatan menyusun konten agar mudah dipahami dan dikutip mesin jawaban berbasis AI. Ini prinsip dasarnya.</p></div></div>
+<div class="section-title">Berita Terkini &amp; Pilihan</div><div class="news-grid"><div class="news-card"><a href="bisnis/strategi-harga-produk-baru-biaya-pesaing-nilai.html"><img loading="lazy" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80" alt="Strategi Harga untuk Produk Baru: Dari Biaya, Pesaing, hingga Nilai bagi Pelanggan"></a><span class="category-tag">Bisnis</span><h3><a href="bisnis/strategi-harga-produk-baru-biaya-pesaing-nilai.html">Strategi Harga untuk Produk Baru: Dari Biaya, Pesaing, hingga Nilai bagi Pelanggan</a></h3><p>Menentukan harga adalah keputusan bisnis paling berpengaruh pada laba. Ini tiga pendekatan dan kesalahan yang sering terjadi.</p><div class="meta-info">2 Des 2026 &bull; 2 mnt baca</div></div><div class="news-card"><a href="tech/riset-pengembangan-ai-indonesia-peluang-tantangan.html"><img loading="lazy" src="https://images.unsplash.com/photo-1526738549149-8e07eca6c147?auto=format&fit=crop&w=1200&q=80" alt="Riset dan Pengembangan AI di Indonesia: Peluang, Tantangan, dan Kebutuhan Talenta"></a><span class="category-tag">Tech</span><h3><a href="tech/riset-pengembangan-ai-indonesia-peluang-tantangan.html">Riset dan Pengembangan AI di Indonesia: Peluang, Tantangan, dan Kebutuhan Talenta</a></h3><p>Memetakan peluang dan hambatan riset kecerdasan buatan di Indonesia, dari data berbahasa lokal hingga infrastruktur komputasi.</p><div class="meta-info">1 Des 2026 &bull; 1 mnt baca</div></div><div class="news-card"><a href="bisnis/lima-langkah-umkm-go-digital-cloud.html"><img loading="lazy" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80" alt="Lima Langkah UMKM Go Digital dengan Layanan Cloud"></a><span class="category-tag">Bisnis</span><h3><a href="bisnis/lima-langkah-umkm-go-digital-cloud.html">Lima Langkah UMKM Go Digital dengan Layanan Cloud</a></h3><p>Panduan praktis bagi pelaku UMKM untuk memulai digitalisasi: dari pencatatan, toko daring, hingga penyimpanan awan.</p><div class="meta-info">1 Des 2026 &bull; 1 mnt baca</div></div><div class="news-card"><a href="green/panduan-memilah-dan-mengelola-sampah-rumah-tangga.html"><img loading="lazy" src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=1200&q=80" alt="Panduan Memilah dan Mengelola Sampah Rumah Tangga dari Rumah"></a><span class="category-tag">Green</span><h3><a href="green/panduan-memilah-dan-mengelola-sampah-rumah-tangga.html">Panduan Memilah dan Mengelola Sampah Rumah Tangga dari Rumah</a></h3><p>Memilah sampah organik, anorganik, dan residu di rumah mengurangi beban tempat pembuangan akhir. Ini langkah praktisnya.</p><div class="meta-info">1 Des 2026 &bull; 1 mnt baca</div></div><div class="news-card"><a href="green/net-zero-emission-arti-bagi-perusahaan-dan-konsumen.html"><img loading="lazy" src="https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=1200&q=80" alt="Net Zero Emission: Apa Artinya bagi Perusahaan dan Konsumen"></a><span class="category-tag">Green</span><h3><a href="green/net-zero-emission-arti-bagi-perusahaan-dan-konsumen.html">Net Zero Emission: Apa Artinya bagi Perusahaan dan Konsumen</a></h3><p>Net zero bukan berarti nol aktivitas, melainkan menyeimbangkan emisi yang dihasilkan dengan yang diserap. Ini penjelasannya.</p><div class="meta-info">30 Nov 2026 &bull; 1 mnt baca</div></div><div class="news-card"><a href="tech/cara-kerja-model-bahasa-besar-untuk-pemula.html"><img loading="lazy" src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1200&q=80" alt="Cara Kerja Model Bahasa Besar: Penjelasan untuk Pemula"></a><span class="category-tag">Tech</span><h3><a href="tech/cara-kerja-model-bahasa-besar-untuk-pemula.html">Cara Kerja Model Bahasa Besar: Penjelasan untuk Pemula</a></h3><p>Bagaimana asisten AI seperti chatbot bisa menulis dan menjawab? Penjelasan sederhana tentang token, pelatihan, dan keterbatasannya.</p><div class="meta-info">30 Nov 2026 &bull; 1 mnt baca</div></div><div class="news-card"><a href="bisnis/memahami-arus-kas-usaha-kecil.html"><img loading="lazy" src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=80" alt="Memahami Arus Kas: Fondasi Kesehatan Keuangan Usaha Kecil"></a><span class="category-tag">Bisnis</span><h3><a href="bisnis/memahami-arus-kas-usaha-kecil.html">Memahami Arus Kas: Fondasi Kesehatan Keuangan Usaha Kecil</a></h3><p>Laba di atas kertas belum tentu berarti uang tersedia. Pahami arus kas agar usaha tetap sehat.</p><div class="meta-info">29 Nov 2026 &bull; 1 mnt baca</div></div><div class="news-card"><a href="bola/taktik-dasar-sepak-bola-formasi-pressing-transisi.html"><img loading="lazy" src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=80" alt="Taktik Dasar Sepak Bola: Formasi, Pressing, dan Transisi"></a><span class="category-tag">Bola</span><h3><a href="bola/taktik-dasar-sepak-bola-formasi-pressing-transisi.html">Taktik Dasar Sepak Bola: Formasi, Pressing, dan Transisi</a></h3><p>Memahami angka formasi, pressing, dan transisi membantu penonton membaca pertandingan lebih dalam daripada sekadar skor.</p><div class="meta-info">29 Nov 2026 &bull; 1 mnt baca</div></div></div>
+<div class="section-title">Dari Setiap Kategori</div><div class="news-grid"><div class="news-card"><a href="bisnis/strategi-harga-produk-baru-biaya-pesaing-nilai.html"><img loading="lazy" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80" alt="Strategi Harga untuk Produk Baru: Dari Biaya, Pesaing, hingga Nilai bagi Pelanggan"></a><span class="category-tag">Bisnis</span><h3><a href="bisnis/strategi-harga-produk-baru-biaya-pesaing-nilai.html">Strategi Harga untuk Produk Baru: Dari Biaya, Pesaing, hingga Nilai bagi Pelanggan</a></h3><p>Menentukan harga adalah keputusan bisnis paling berpengaruh pada laba. Ini tiga pendekatan dan kesalahan yang sering terjadi.</p><div class="meta-info">2 Des 2026 &bull; 2 mnt baca</div></div><div class="news-card"><a href="green/panduan-memilah-dan-mengelola-sampah-rumah-tangga.html"><img loading="lazy" src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=1200&q=80" alt="Panduan Memilah dan Mengelola Sampah Rumah Tangga dari Rumah"></a><span class="category-tag">Green</span><h3><a href="green/panduan-memilah-dan-mengelola-sampah-rumah-tangga.html">Panduan Memilah dan Mengelola Sampah Rumah Tangga dari Rumah</a></h3><p>Memilah sampah organik, anorganik, dan residu di rumah mengurangi beban tempat pembuangan akhir. Ini langkah praktisnya.</p><div class="meta-info">1 Des 2026 &bull; 1 mnt baca</div></div><div class="news-card"><a href="tech/generative-engine-optimization-konten-di-jawaban-ai.html"><img loading="lazy" src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80" alt="Mengenal Generative Engine Optimization: Cara Konten Muncul di Jawaban AI"></a><span class="category-tag">Tech</span><h3><a href="tech/generative-engine-optimization-konten-di-jawaban-ai.html">Mengenal Generative Engine Optimization: Cara Konten Muncul di Jawaban AI</a></h3><p>GEO adalah pendekatan menyusun konten agar mudah dipahami dan dikutip mesin jawaban berbasis AI. Ini prinsip dasarnya.</p><div class="meta-info">2 Des 2026 &bull; 1 mnt baca</div></div><div class="news-card"><a href="bola/taktik-dasar-sepak-bola-formasi-pressing-transisi.html"><img loading="lazy" src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=80" alt="Taktik Dasar Sepak Bola: Formasi, Pressing, dan Transisi"></a><span class="category-tag">Bola</span><h3><a href="bola/taktik-dasar-sepak-bola-formasi-pressing-transisi.html">Taktik Dasar Sepak Bola: Formasi, Pressing, dan Transisi</a></h3><p>Memahami angka formasi, pressing, dan transisi membantu penonton membaca pertandingan lebih dalam daripada sekadar skor.</p><div class="meta-info">29 Nov 2026 &bull; 1 mnt baca</div></div><div class="news-card"><a href="lifestyle/membangun-rutinitas-pagi-yang-realistis.html"><img loading="lazy" src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80" alt="Membangun Rutinitas Pagi yang Realistis, Bukan Sempurna"></a><span class="category-tag">Lifestyle</span><h3><a href="lifestyle/membangun-rutinitas-pagi-yang-realistis.html">Membangun Rutinitas Pagi yang Realistis, Bukan Sempurna</a></h3><p>Rutinitas pagi yang bertahan adalah yang sederhana. Mulai dari tiga langkah kecil dan sesuaikan dengan jadwal Anda.</p><div class="meta-info">28 Nov 2026 &bull; 1 mnt baca</div></div><div class="news-card"><a href="otomotif/panduan-memilih-kendaraan-listrik-pertama.html"><img loading="lazy" src="https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=1200&q=80" alt="Panduan Memilih Kendaraan Listrik Pertama: Baterai, Jangkauan, dan Biaya Kepemilikan"></a><span class="category-tag">Otomotif</span><h3><a href="otomotif/panduan-memilih-kendaraan-listrik-pertama.html">Panduan Memilih Kendaraan Listrik Pertama: Baterai, Jangkauan, dan Biaya Kepemilikan</a></h3><p>Hal yang perlu dibandingkan sebelum membeli mobil atau motor listrik: baterai, tempat mengisi daya, dan total biaya.</p><div class="meta-info">28 Nov 2026 &bull; 1 mnt baca</div></div><div class="news-card"><a href="tekno/keamanan-siber-pengguna-rumahan-delapan-kebiasaan.html"><img loading="lazy" src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80" alt="Keamanan Siber untuk Pengguna Rumahan: Delapan Kebiasaan yang Menutup Celah Terbesar"></a><span class="category-tag">Tekno</span><h3><a href="tekno/keamanan-siber-pengguna-rumahan-delapan-kebiasaan.html">Keamanan Siber untuk Pengguna Rumahan: Delapan Kebiasaan yang Menutup Celah Terbesar</a></h3><p>Sebagian besar peretasan akun terjadi karena kebiasaan, bukan teknologi canggih. Delapan langkah sederhana ini membantu.</p><div class="meta-info">26 Nov 2026 &bull; 1 mnt baca</div></div><div class="news-card"><a href="health/telemedicine-kapan-cocok-digunakan.html"><img loading="lazy" src="https://images.unsplash.com/photo-1526738549149-8e07eca6c147?auto=format&fit=crop&w=1200&q=80" alt="Telemedicine: Kapan Cocok Digunakan dan Kapan Harus ke Fasilitas Kesehatan"></a><span class="category-tag">Health</span><h3><a href="health/telemedicine-kapan-cocok-digunakan.html">Telemedicine: Kapan Cocok Digunakan dan Kapan Harus ke Fasilitas Kesehatan</a></h3><p>Konsultasi daring memudahkan akses layanan kesehatan, tetapi ada kondisi yang tetap memerlukan pemeriksaan langsung.</p><div class="meta-info">27 Nov 2026 &bull; 1 mnt baca</div></div><div class="news-card"><a href="opini/opini-jurnalisme-di-era-ai-kecepatan-vs-verifikasi.html"><img loading="lazy" src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1200&q=80" alt="Opini: Jurnalisme di Era AI, Kecepatan Tidak Boleh Mengalahkan Verifikasi"></a><span class="category-tag">Opini</span><h3><a href="opini/opini-jurnalisme-di-era-ai-kecepatan-vs-verifikasi.html">Opini: Jurnalisme di Era AI, Kecepatan Tidak Boleh Mengalahkan Verifikasi</a></h3><p>AI mempercepat produksi berita, tetapi kepercayaan pembaca lahir dari verifikasi dan tanggung jawab redaksi.</p><div class="meta-info">24 Nov 2026 &bull; 1 mnt baca</div></div></div>
+<div class="section-title">Regional</div><div class="news-grid"><div class="news-card" data-wilayah="Jabar"><a href="regional/wisata-berkelanjutan-kawasan-pegunungan-jawa-barat.html"><img loading="lazy" src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=80" alt="Wisata Berkelanjutan di Kawasan Pegunungan: Menjaga Daya Dukung Lingkungan"></a><span class="category-tag">Regional</span><h3><a href="regional/wisata-berkelanjutan-kawasan-pegunungan-jawa-barat.html">Wisata Berkelanjutan di Kawasan Pegunungan: Menjaga Daya Dukung Lingkungan</a></h3><p>Kawasan pegunungan Jawa Barat menarik banyak pengunjung. Daya dukung lingkungan dan peran warga lokal menjadi kunci keberlanjutan.</p><div class="meta-info">23 Nov 2026 &bull; 1 mnt baca</div></div><div class="news-card" data-wilayah="Jateng"><a href="regional/rob-dan-penurunan-tanah-kota-pesisir-jawa-tengah.html"><img loading="lazy" src="https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=1200&q=80" alt="Rob dan Penurunan Tanah di Kota Pesisir: Mengapa Perlu Ditangani Terpadu"></a><span class="category-tag">Regional</span><h3><a href="regional/rob-dan-penurunan-tanah-kota-pesisir-jawa-tengah.html">Rob dan Penurunan Tanah di Kota Pesisir: Mengapa Perlu Ditangani Terpadu</a></h3><p>Banjir rob di kota pesisir Jawa Tengah dipengaruhi penurunan tanah dan kenaikan muka air laut. Pendekatan terpadu dinilai kunci.</p><div class="meta-info">22 Nov 2026 &bull; 1 mnt baca</div></div><div class="news-card" data-wilayah="Jakarta"><a href="regional/transportasi-publik-terintegrasi-kota-besar.html"><img loading="lazy" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80" alt="Transportasi Publik Terintegrasi di Kota Besar: Apa yang Membuat Orang Beralih"></a><span class="category-tag">Regional</span><h3><a href="regional/transportasi-publik-terintegrasi-kota-besar.html">Transportasi Publik Terintegrasi di Kota Besar: Apa yang Membuat Orang Beralih</a></h3><p>Keterpaduan rute, tarif, dan informasi menjadi faktor penting agar warga mau meninggalkan kendaraan pribadi.</p><div class="meta-info">21 Nov 2026 &bull; 1 mnt baca</div></div></div>
+<div class="section-title">Tools Geturnet</div><div class="empty">Penghitung kata, kalkulator cicilan, BMI, konverter satuan, dan generator meta tag tersedia gratis. <a href="tools.html" style="color:#d32f2f;font-weight:600">Buka Tools</a></div>
+</main><aside>
+<div class="sidebar-box"><div class="section-title" style="margin-top:0">Terpopuler</div><div class="trending-item"><div class="trending-num">1</div><div><span class="category-tag" style="margin-top:0">Tech</span><h4><a href="tech/generative-engine-optimization-konten-di-jawaban-ai.html">Mengenal Generative Engine Optimization: Cara Konten Muncul di Jawaban AI</a></h4><div class="meta-info">2 Des 2026</div></div></div><div class="trending-item"><div class="trending-num">2</div><div><span class="category-tag" style="margin-top:0">Bisnis</span><h4><a href="bisnis/strategi-harga-produk-baru-biaya-pesaing-nilai.html">Strategi Harga untuk Produk Baru: Dari Biaya, Pesaing, hingga Nilai bagi Pelanggan</a></h4><div class="meta-info">2 Des 2026</div></div></div><div class="trending-item"><div class="trending-num">3</div><div><span class="category-tag" style="margin-top:0">Bisnis</span><h4><a href="bisnis/lima-langkah-umkm-go-digital-cloud.html">Lima Langkah UMKM Go Digital dengan Layanan Cloud</a></h4><div class="meta-info">1 Des 2026</div></div></div><div class="trending-item"><div class="trending-num">4</div><div><span class="category-tag" style="margin-top:0">Tech</span><h4><a href="tech/cara-kerja-model-bahasa-besar-untuk-pemula.html">Cara Kerja Model Bahasa Besar: Penjelasan untuk Pemula</a></h4><div class="meta-info">30 Nov 2026</div></div></div><div class="trending-item"><div class="trending-num">5</div><div><span class="category-tag" style="margin-top:0">Otomotif</span><h4><a href="otomotif/panduan-memilih-kendaraan-listrik-pertama.html">Panduan Memilih Kendaraan Listrik Pertama: Baterai, Jangkauan, dan Biaya Kepemilikan</a></h4><div class="meta-info">28 Nov 2026</div></div></div></div>
+<div class="sidebar-box"><div class="section-title" style="margin-top:0">Tools Gratis</div><ul><li><a href="tools.html#kata">Penghitung Kata</a></li><li><a href="tools.html#cicilan">Kalkulator Cicilan</a></li><li><a href="tools.html#bmi">Kalkulator BMI</a></li><li><a href="tools.html#meta">Generator Meta Tag</a></li></ul></div>
+<div class="sidebar-box"><div class="section-title" style="margin-top:0">Kategori</div><ul><li><a href="bisnis/index.html">Bisnis</a></li><li><a href="green/index.html">Green</a></li><li><a href="tech/index.html">Tech</a></li><li><a href="bola/index.html">Bola</a></li><li><a href="lifestyle/index.html">Lifestyle</a></li><li><a href="otomotif/index.html">Otomotif</a></li><li><a href="tekno/index.html">Tekno</a></li><li><a href="health/index.html">Health</a></li><li><a href="opini/index.html">Opini</a></li><li><a href="regional/index.html">Regional</a></li></ul></div>
+</aside></div><footer><div class="container footer-grid">
+<div class="footer-col"><h3 class="logo notranslate" translate="no">GETUR<span>NET</span></h3><p style="font-size:13px;color:#aaa;margin-top:10px">Portal berita nasional dan teknologi yang menyajikan informasi seputar bisnis, riset AI, regional, dan gaya hidup.</p></div>
+<div class="footer-col"><h3>Informasi Redaksi</h3><ul><li><a href="redaksi.html">Redaksi</a></li><li><a href="kontak.html">Kontak</a></li><li><a href="tentang-kami.html">Tentang Kami</a></li><li><a href="karir.html">Karir</a></li></ul></div>
+<div class="footer-col"><h3>Kebijakan &amp; Legalitas</h3><ul><li><a href="pedoman-media-siber.html">Pedoman Media Siber</a></li><li><a href="kebijakan-privasi.html">Kebijakan Privasi</a></li><li><a href="syarat-ketentuan.html">Syarat &amp; Ketentuan</a></li><li><a href="disclaimer.html">Disclaimer</a></li><li><a href="saran-kritik.html">Saran dan Kritik</a></li><li><a href="site-map.html">Site Map</a></li></ul></div>
+<div class="footer-col"><h3>Layanan</h3><ul><li><a href="tools.html">Tools</a></li><li><a href="riset-ai.html">Data Riset &amp; AI</a></li><li><a href="media-monitoring.html">Media Monitoring</a></li><li><a href="geo.html">Generative Engine Optimization</a></li></ul></div>
+</div><div class="copyright">&copy; 2026 Geturnet Ltd. All Rights Reserved.</div></footer>
+<div class="cookie" id="cookie" role="dialog" aria-label="Persetujuan cookie"><span>Kami dan mitra iklan (Google AdSense) memakai cookie untuk menampilkan konten dan iklan. Selengkapnya di <a href="kebijakan-privasi.html">Kebijakan Privasi</a>.</span><button class="btn" id="cookieOk">Mengerti</button></div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body></html>

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /cari.html
+
+Sitemap: https://geturnet.github.io/sitemap.xml

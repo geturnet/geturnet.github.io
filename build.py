@@ -3,6 +3,15 @@ from html import escape as E
 
 BASE = "https://geturnet.github.io"
 ADS = "ca-pub-4549220738609468"
+GA = "G-L925W0XS2V"   # Google Analytics 4 (aliran data geturnet.github.io)
+ANALYTICS = f"""<script async src="https://www.googletagmanager.com/gtag/js?id={GA}"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}
+gtag('js',new Date());
+var __ua=navigator.userAgent;var __inApp=/GeturnetApp/i.test(__ua)||__ua.indexOf('; wv)')>-1||(!!window.GeturnetBridge);
+gtag('config','{GA}',{{custom_map:{{dimension1:'platform'}},platform:__inApp?'webview_app':'web'}});
+if(__inApp){{document.documentElement.classList.add('gn-app');}}
+</script>"""
 EMAIL = "redaksi@geturnet.com"   # GANTI dengan email resmi Anda
 OUT = os.path.dirname(os.path.abspath(__file__))
 IMG = {
@@ -130,7 +139,8 @@ A = [
   "Transportasi ramah lingkungan juga berkaitan dengan kualitas udara kota. Perluasan armada listrik akan lebih bermanfaat bila disertai pasokan listrik yang kian bersih."]),
 ]
 from articles2 import B
-A += B
+from articles3 import C
+A += B + C
 for a in A:
     a["url"] = a["cat"].lower() + "/" + a["slug"] + ".html"; a["image"] = IMG[a["img"]]
     a["rt"] = max(1, round(len(" ".join(a["body"]).split()) / 200))
@@ -180,6 +190,7 @@ def head(title, desc, path, kind="website", image=IMG["news"], ld=None, robots="
 <meta name="twitter:image" content="{image}">
 <link rel="sitemap" type="application/xml" href="sitemap.xml">
 {ldj}
+{ANALYTICS}
 {THEME_JS}
 </head>
 <body>
@@ -226,13 +237,21 @@ def sidebar():
 <div class="sidebar-box"><div class="section-title" style="margin-top:0">Kategori</div><ul>{cats}</ul></div>
 </aside>'''
 
+JARINGAN = r'''<div class="footer-col"><h4>Jaringan Kami</h4><ul><li><a href="https://web.alhikmah.eu.org" target="_blank" rel="noopener">Web Alhikmah</a></li><li><a href="https://app.alhikmah.eu.org" target="_blank" rel="noopener">Aplikasi Alhikmah</a></li><li><a href="https://us.alhikmah.eu.org" target="_blank" rel="noopener">Alhikmah US</a></li><li><a href="https://alhikmah.my.id" target="_blank" rel="noopener">Alhikmah (my.id)</a></li><li><a href="https://www.alhikmah.my.id" target="_blank" rel="noopener">Alhikmah www (my.id)</a></li><li><a href="https://app.alhikmah.my.id" target="_blank" rel="noopener">Aplikasi Alhikmah (my.id)</a></li><li><a href="https://awdev.my.id" target="_blank" rel="noopener">AWDev</a></li><li><a href="https://www.awdev.my.id" target="_blank" rel="noopener">AWDev www</a></li><li><a href="https://app.awdev.my.id" target="_blank" rel="noopener">Aplikasi AWDev</a></li><li><a href="https://awdev.eu.org" target="_blank" rel="noopener">AWDev (eu.org)</a></li><li><a href="https://www.awdev.eu.org" target="_blank" rel="noopener">AWDev www (eu.org)</a></li><li><a href="https://waumkm.xyz" target="_blank" rel="noopener">WA UMKM</a></li><li><a href="https://relmusic.github.io" target="_blank" rel="noopener">Relmusic</a></li><li><a href="https://geturnet.github.io" target="_blank" rel="noopener">Geturnet</a></li><li><a href="https://rumus-music.github.io" target="_blank" rel="noopener">Rumus Music</a></li><li><a href="https://wahyu9kdl.github.io" target="_blank" rel="noopener">Wahyu9KDL</a></li><li><a href="https://indoinves.github.io" target="_blank" rel="noopener">Indo Inves</a></li><li><a href="https://mikrodinet.eu.org" target="_blank" rel="noopener">Mikrodinet</a></li><li><a href="https://www.mikrodinet.eu.org" target="_blank" rel="noopener">Mikrodinet www</a></li><li><a href="https://ai.alhikmah.eu.org" target="_blank" rel="noopener">Alhikmah AI</a></li><li><a href="https://ar.alhikmah.eu.org" target="_blank" rel="noopener">Alhikmah Arab</a></li><li><a href="https://blog.alhikmah.eu.org" target="_blank" rel="noopener">Blog Alhikmah</a></li><li><a href="https://id.alhikmah.eu.org" target="_blank" rel="noopener">Alhikmah Indonesia</a></li><li><a href="https://islamiaplication.alhikmah.eu.org" target="_blank" rel="noopener">Aplikasi Islami</a></li></ul></div>'''
+
+ADS_BLOCK = r'''<div class="container" style="margin:20px auto;text-align:center">
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-4549220738609468" data-ad-slot="2679669770" data-ad-format="auto" data-full-width-responsive="true"></ins>
+<ins class="adsbygoogle" style="display:block" data-ad-format="autorelaxed" data-ad-client="ca-pub-4549220738609468" data-ad-slot="5445174341"></ins>
+<script>(adsbygoogle = window.adsbygoogle || []).push({});(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>'''
+
 def footer():
-    return f'''<footer><div class="container footer-grid">
+    return f'''{ADS_BLOCK}<footer><div class="container footer-grid">
 <div class="footer-col"><h3 class="logo notranslate" translate="no">GETUR<span>NET</span></h3><p style="font-size:13px;color:#aaa;margin-top:10px">Portal berita nasional dan teknologi yang menyajikan informasi seputar bisnis, riset AI, regional, dan gaya hidup.</p></div>
 <div class="footer-col"><h3>Informasi Redaksi</h3><ul><li><a href="redaksi.html">Redaksi</a></li><li><a href="kontak.html">Kontak</a></li><li><a href="tentang-kami.html">Tentang Kami</a></li><li><a href="karir.html">Karir</a></li></ul></div>
 <div class="footer-col"><h3>Kebijakan &amp; Legalitas</h3><ul><li><a href="pedoman-media-siber.html">Pedoman Media Siber</a></li><li><a href="kebijakan-privasi.html">Kebijakan Privasi</a></li><li><a href="syarat-ketentuan.html">Syarat &amp; Ketentuan</a></li><li><a href="disclaimer.html">Disclaimer</a></li><li><a href="saran-kritik.html">Saran dan Kritik</a></li><li><a href="site-map.html">Site Map</a></li></ul></div>
 <div class="footer-col"><h3>Layanan</h3><ul><li><a href="tools.html">Tools</a></li><li><a href="riset-ai.html">Data Riset &amp; AI</a></li><li><a href="media-monitoring.html">Media Monitoring</a></li><li><a href="geo.html">Generative Engine Optimization</a></li></ul></div>
-</div><div class="copyright">&copy; 2026 Geturnet Ltd. All Rights Reserved.</div></footer>
+{JARINGAN}</div><div class="copyright">&copy; 2026 Geturnet Ltd. All Rights Reserved.</div></footer>
 <div class="cookie" id="cookie" role="dialog" aria-label="Persetujuan cookie"><span>Kami dan mitra iklan (Google AdSense) memakai cookie untuk menampilkan konten dan iklan. Selengkapnya di <a href="kebijakan-privasi.html">Kebijakan Privasi</a>.</span><button class="btn" id="cookieOk">Mengerti</button></div>
 <script src="assets/data.js"></script>
 <script src="assets/app.js"></script>
@@ -458,4 +477,5 @@ sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps
 open(os.path.join(OUT, "sitemap.xml"), "w").write(sm)
 open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nDisallow: /cari.html\n\nSitemap: {BASE}/sitemap.xml\n")
 open(os.path.join(OUT, "ads.txt"), "w").write("google.com, pub-4549220738609468, DIRECT, f08c47fec0942fa0\n")
+open(os.path.join(OUT, "app-ads.txt"), "w").write("google.com, pub-4549220738609468, DIRECT, f08c47fec0942fa0\n")
 print(len(pages), "halaman terdaftar di sitemap;", len(A), "artikel")

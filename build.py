@@ -3,6 +3,15 @@ from html import escape as E
 
 BASE = "https://geturnet.github.io"
 ADS = "ca-pub-4549220738609468"
+GA = "G-L925W0XS2V"   # Google Analytics 4 (aliran data geturnet.github.io)
+ANALYTICS = f"""<script async src="https://www.googletagmanager.com/gtag/js?id={GA}"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}
+gtag('js',new Date());
+var __ua=navigator.userAgent;var __inApp=/GeturnetApp/i.test(__ua)||__ua.indexOf('; wv)')>-1||(!!window.GeturnetBridge);
+gtag('config','{GA}',{{custom_map:{{dimension1:'platform'}},platform:__inApp?'webview_app':'web'}});
+if(__inApp){{document.documentElement.classList.add('gn-app');}}
+</script>"""
 EMAIL = "redaksi@geturnet.com"   # GANTI dengan email resmi Anda
 OUT = os.path.dirname(os.path.abspath(__file__))
 IMG = {
@@ -180,6 +189,7 @@ def head(title, desc, path, kind="website", image=IMG["news"], ld=None, robots="
 <meta name="twitter:image" content="{image}">
 <link rel="sitemap" type="application/xml" href="sitemap.xml">
 {ldj}
+{ANALYTICS}
 {THEME_JS}
 </head>
 <body>

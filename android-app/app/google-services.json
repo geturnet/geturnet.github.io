@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "537860890598",
+    "project_id": "geturnetapp",
+    "storage_bucket": "geturnetapp.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:537860890598:android:1f30757d8ce74fa48d0027",
+        "android_client_info": {
+          "package_name": "com.sd.freeapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCsPR5ebgJ2F0_QZOT4mGFu9Zi_INojiJM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

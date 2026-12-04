@@ -1,6 +1,6 @@
 // File build tingkat root (proyek)
 plugins {
-    id("com.android.application") version "<VERSI_AGP>" apply false
-    id("org.jetbrains.kotlin.android") version "<VERSI_KOTLIN>" apply false
-    id("com.google.gms.google-services") version "<VERSI_GOOGLE_SERVICES>" apply false
+    id("com.android.application") version "8.7.3" apply false
+    id("org.jetbrains.kotlin.android") version "2.0.21" apply false
+    id("com.google.gms.google-services") version "4.4.2" apply false
 }

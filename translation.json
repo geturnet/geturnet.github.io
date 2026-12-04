@@ -1,0 +1,210 @@
+{
+    "translations": {
+        "_id": "6a1e66df71e523641d726dd3",
+        "requestId": "6a1d3a380a1bc58da49e372d",
+        "__v": 0,
+        "createdAt": "2026-06-02T05:15:11.073Z",
+        "defaultLanguage": "en",
+        "status": "active",
+        "supportedLanguages": [
+            "pt",
+            "hi",
+            "he",
+            "zh"
+        ],
+        "translations": [
+            {
+                "sourceText": "Cart",
+                "platformModules": {
+                    "android": [
+                        "bottomNavigation"
+                    ]
+                },
+                "languages": {
+                    "hi": {
+                        "val": "कार्ट",
+                        "translated": true
+                    },
+                    "he": {
+                        "val": "עֲגָלָה",
+                        "translated": true
+                    },
+                    "pt": {
+                        "val": "Carrinho",
+                        "translated": true
+                    },
+                    "zh": {
+                        "val": "大车",
+                        "translated": true
+                    }
+                },
+                "isLocked": false
+            },
+            {
+                "sourceText": "Home",
+                "platformModules": {
+                    "android": [
+                        "bottomNavigation"
+                    ]
+                },
+                "languages": {
+                    "hi": {
+                        "val": "घर",
+                        "translated": true
+                    },
+                    "he": {
+                        "val": "בַּיִת",
+                        "translated": true
+                    },
+                    "pt": {
+                        "val": "Lar",
+                        "translated": true
+                    },
+                    "zh": {
+                        "val": "家",
+                        "translated": true
+                    }
+                },
+                "isLocked": false
+            },
+            {
+                "sourceText": "Add",
+                "platformModules": {
+                    "ios": [
+                        "bottomNavigation"
+                    ]
+                },
+                "languages": {
+                    "hi": {
+                        "val": "जोड़ना",
+                        "translated": true
+                    },
+                    "he": {
+                        "val": "לְהוֹסִיף",
+                        "translated": true
+                    },
+                    "pt": {
+                        "val": "Adicionar",
+                        "translated": true
+                    },
+                    "zh": {
+                        "val": "添加",
+                        "translated": true
+                    }
+                },
+                "isLocked": false
+            },
+            {
+                "sourceText": "Oops!",
+                "platformModules": {
+                    "ios": [
+                        "noInternetScreen",
+                        "errorScreen"
+                    ]
+                },
+                "languages": {
+                    "pt": {
+                        "val": "Ops!",
+                        "translated": true
+                    },
+                    "hi": {
+                        "val": "ओह!",
+                        "translated": true
+                    },
+                    "he": {
+                        "val": "אופס!",
+                        "translated": true
+                    },
+                    "zh": {
+                        "val": "糟糕！",
+                        "translated": true
+                    }
+                },
+                "isLocked": false
+            },
+            {
+                "sourceText": "Slow or No Internet Connection Please check your connection {{user.name}} settings",
+                "platformModules": {
+                    "ios": [
+                        "noInternetScreen"
+                    ]
+                },
+                "languages": {
+                    "pt": {
+                        "val": "Conexão de internet lenta ou inexistente. Por favor, verifique as configurações da sua conexão {{user.name}}.",
+                        "translated": true
+                    },
+                    "he": {
+                        "val": "חיבור אינטרנט איטי או ללא חיבור אינטרנט אנא בדוק את הגדרות החיבור שלך {{user.name}}",
+                        "translated": true
+                    },
+                    "hi": {
+                        "val": "इंटरनेट कनेक्शन धीमा है या बिल्कुल नहीं चल रहा है। कृपया अपनी कनेक्शन सेटिंग जांचें।",
+                        "translated": true
+                    },
+                    "zh": {
+                        "val": "网络连接缓慢或无网络连接，请检查您的连接设置 {{user.name}}",
+                        "translated": true
+                    }
+                },
+                "isLocked": false
+            },
+            {
+                "sourceText": "Try Again",
+                "platformModules": {
+                    "android": [
+                        "noInternetScreen",
+                        "errorScreen"
+                    ]
+                },
+                "languages": {
+                    "pt": {
+                        "val": "Tente novamente",
+                        "translated": true
+                    },
+                    "hi": {
+                        "val": "पुनः प्रयास करें",
+                        "translated": true
+                    },
+                    "he": {
+                        "val": "נסה שוב",
+                        "translated": true
+                    },
+                    "zh": {
+                        "val": "重试",
+                        "translated": true
+                    }
+                },
+                "isLocked": false
+            },
+            {
+                "sourceText": "This page couldn't be loaded",
+                "platformModules": {
+                    "android": [
+                        "errorScreen"
+                    ]
+                },
+                "languages": {
+                    "pt": {
+                        "val": "Não foi possível carregar esta página.",
+                        "translated": true
+                    },
+                    "hi": {
+                        "val": "यह पेज लोड नहीं हो सका",
+                        "translated": true
+                    },
+                    "he": {
+                        "val": "לא ניתן היה לטעון את הדף הזה",
+                        "translated": true
+                    },
+                    "zh": {
+                        "val": "此页面无法加载",
+                        "translated": true
+                    }
+                },
+                "isLocked": false
+            }
+        ],
+        "updatedAt": "2026-06-16T07:04:57.224Z"
+    }
+}

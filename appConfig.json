@@ -1,0 +1,256 @@
+{
+    "contentSource": "REMOTE_URL",
+    "websiteLink": "https://www.webtonative.com/api/v1/demo/handleDemoRedirection?requestId=6b12ae4f59a81c0d13241da3&platform=ios",
+    "testLink": "https://portal.alhikmah.eu.org/",
+    "id": "6b12ae4f59a81c0d13241da3",
+    "applicationId": "com.wnapp.id1796386383220",
+    "iconImg": "https://webtonative-user-uploads.s3.ap-south-1.amazonaws.com/icons/generated/db105191-c17a-485b-96ce-8f91eb39f30c.jpg",
+    "splashIconUrl": null,
+    "splashWithAnimation": true,
+    "barcodeEnabled": false,
+    "requestTrackingAuthorization": false,
+    "requestTrackingConsentOnLoad": true,
+    "envs": {
+        "BASE_URL": "https://portal.alhikmah.eu.org",
+        "API_URL": "https://portal.alhikmah.eu.org",
+        "stage": "PRODUCTION"
+    },
+    "isSubscriptionEnabled": true,
+    "colorStyles": {
+        "darkModeEnabled": false,
+        "defaultTheme": "SYSTEM",
+        "styles": [
+            {
+                "id": "PRIMARY",
+                "name": "Primary Color",
+                "light": "#0c4a3a",
+                "dark": "#0c4a3a"
+            }
+        ]
+    },
+    "isPaid": false,
+    "displayId": 1796386383220,
+    "status": "PENDING",
+    "bundleId": "com.wnapp.id1796386383220",
+    "appName": "ISLAMIC",
+    "internalExternalLinks": [
+        {
+            "type": "EXTERNAL",
+            "label": "Non-web links",
+            "regex": "^(?!https?://).*",
+            "pageType": "CUSTOM"
+        },
+        {
+            "type": "EXTERNAL",
+            "label": "Facebook",
+            "regex": "https?://([-\\w]+\\.)*facebook\\.com.*",
+            "pageType": "CUSTOM"
+        },
+        {
+            "type": "EXTERNAL",
+            "label": "Twitter",
+            "regex": "https?://([-\\w]+\\.)*twitter\\.com/.*",
+            "pageType": "CUSTOM"
+        },
+        {
+            "type": "EXTERNAL",
+            "label": "Instagram",
+            "regex": "https?://([-\\w]+\\.)*instagram\\.com/.*",
+            "pageType": "CUSTOM"
+        },
+        {
+            "type": "EXTERNAL",
+            "label": "Google Maps",
+            "regex": "https?://maps\\.google\\.com.*",
+            "pageType": "CUSTOM"
+        },
+        {
+            "type": "EXTERNAL",
+            "label": "Google Maps Search",
+            "regex": "https?://([-\\w]+\\.)*google\\.com/maps/search/.*",
+            "pageType": "CUSTOM"
+        },
+        {
+            "type": "EXTERNAL",
+            "label": "LinkedIn",
+            "regex": "https?://([-\\w]+\\.)*linkedin\\.com/.*",
+            "pageType": "CUSTOM"
+        },
+        {
+            "type": "EXTERNAL",
+            "label": "Whatsapp",
+            "regex": "https?://([-\\w]+\\.)*whatsapp\\.com/.*",
+            "pageType": "CUSTOM"
+        },
+        {
+            "type": "EXTERNAL",
+            "label": "Google Play Store",
+            "regex": "https?://play\\.google\\.com/.*",
+            "pageType": "CUSTOM"
+        },
+        {
+            "type": "EXTERNAL",
+            "label": "Apple App Store",
+            "regex": "https?://(apps|itunes)\\.apple\\.com/.*",
+            "pageType": "CUSTOM"
+        },
+        {
+            "type": "INTERNAL",
+            "label": "All Other Links",
+            "regex": ".*",
+            "pageType": "ALL_PAGES"
+        }
+    ],
+    "splash": {
+        "text": "ISLAMIC",
+        "fontFamily": "Lobster",
+        "fontWeight": "400",
+        "backgroundColor": "#0c4a3a",
+        "color": "#ffffff",
+        "fontSize": "20",
+        "customizationType": "WITH_ANIMATION",
+        "splashJsonPath": "https://webtonative-user-uploads.s3.ap-south-1.amazonaws.com/animations/generated/d304c1b4-fe7a-49cc-a665-bdc2267e0291.json",
+        "animationBGColor": "#0c4a3a",
+        "useAppIconForSplash": true,
+        "splashIconWidth": 200,
+        "splashIconHeight": 200
+    },
+    "icon": {
+        "iconText": "I",
+        "fontFamily": "Lobster",
+        "fontWeight": "400",
+        "backgroundColor": "#ff725e",
+        "color": "#ffffff",
+        "fontSize": "40",
+        "imgPath": "https://webtonative-user-uploads.s3.ap-south-1.amazonaws.com/icons/generated/db105191-c17a-485b-96ce-8f91eb39f30c.jpg"
+    },
+    "noInternet": true,
+    "noInternetData": {
+        "pages": [
+            {
+                "topMarginPercent": 14,
+                "elements": [
+                    {
+                        "fileName": "no_internet.png",
+                        "fileUrl": "https://assets.orufy.com/no_internet_b3bd47e921.png",
+                        "type": "image"
+                    },
+                    {
+                        "fontSize": 32,
+                        "type": "text",
+                        "value": "Oops!",
+                        "textColor": "#363942",
+                        "fontWeight": 700
+                    },
+                    {
+                        "fontSize": 14,
+                        "type": "text",
+                        "value": "Slow or No Internet Connection Please check your connection settings",
+                        "textColor": "#363942",
+                        "fontWeight": 400
+                    }
+                ]
+            }
+        ],
+        "bgColor": "#FFFFFF",
+        "actionButtons": [
+            {
+                "btnBgColor": "#363942",
+                "borderColor": "#363942",
+                "borderWidth": 4,
+                "text": "Try Again",
+                "roundedCornerPercent": 8,
+                "textColor": "#ffffff",
+                "url": "#"
+            }
+        ]
+    },
+    "backPressExit": {
+        "disableBackButton": false,
+        "blockBackMapping": [
+            {
+                "type": "all",
+                "link": ""
+            }
+        ],
+        "blockBackRegEx": ".*",
+        "exitType": "CONFIRMATION",
+        "exitMessage": "Press back again to exit",
+        "exitPages": []
+    },
+    "enableAdMob": true,
+    "adMobAppId": "ca-app-pub-4549220738609468~4187799357",
+    "admobAds": {
+        "data": [
+            {
+                "regex": ".*",
+                "initialShowDelay": 0,
+                "adType": "BANNER",
+                "adId": "ca-app-pub-4549220738609468/8330224343",
+                "position": "BOTTOM",
+                "urlType": "ALL_PAGES",
+                "url": ""
+            },
+            {
+                "regex": ".*",
+                "initialShowDelay": 0,
+                "adType": "FULLSCREEN",
+                "adId": "ca-app-pub-4549220738609468/6458222558",
+                "urlType": "ALL_PAGES",
+                "url": ""
+            },
+            {
+                "regex": ".*",
+                "initialShowDelay": 0,
+                "adType": "REWARD",
+                "adId": "ca-app-pub-4549220738609468/6458222558",
+                "urlType": "ALL_PAGES",
+                "url": ""
+            }
+        ]
+    },
+    "oneSignalSoftPrompt": false,
+    "version": "1",
+    "versionName": "1.0",
+    "buildCollectionId": "6b12afd3fc82bcf79c099770",
+    "v": 0,
+    "latestGenerationDataUpdatedAt": "2026-12-04T12:19:31.223Z",
+    "customPackageId": "WEBTONATIVE_STARTER",
+    "infoPlistStrings": {
+        "trackingUsageDescription": "ISLAMIC uses tracking to deliver a more personalized experience across apps and websites.",
+        "microphoneAccessDescription": "ISLAMIC needs access to your microphone to record audio for supported features.",
+        "locationUsageDescription": "ISLAMIC uses your location to provide location-based features and improve your experience.",
+        "cameraUsageDescription": "ISLAMIC needs access to your camera to capture photos and videos for app features.",
+        "faceIdUsageDescription": "ISLAMIC uses Face ID to securely sign you in.",
+        "contactsUsageDescription": "ISLAMIC needs access to your contacts to provide contact-related features.",
+        "motionUsageDescription": "ISLAMIC needs access to motion and fitness data to support app features.",
+        "speechRecgDescription": "ISLAMIC needs access to speech recognition to convert your voice to text.",
+        "photoLibraryAddUsageDescription": "ISLAMIC needs permission to save photos and videos to your photo library.",
+        "photoLibraryUsageDescription": "ISLAMIC needs access to your photo library to upload and select photos and videos.",
+        "calendarsUsageDescription": "ISLAMIC needs access to your calendar to create and manage events.",
+        "healthShareUsageDescription": "This app reads health and fitness data to power features that use your health data.",
+        "healthUpdateUsageDescription": "This app writes health and fitness data you log in the app to Apple Health."
+    },
+    "permissions": {
+        "microphoneAccessDescription": true,
+        "locationUsageDescription": true,
+        "cameraUsageDescription": true,
+        "faceIdUsageDescription": false,
+        "contactsUsageDescription": false,
+        "motionUsageDescription": true,
+        "speechRecgDescription": true,
+        "photoLibraryAddUsageDescription": true,
+        "photoLibraryUsageDescription": true,
+        "calendarsUsageDescription": false,
+        "healthShareUsageDescription": false,
+        "healthUpdateUsageDescription": false
+    },
+    "socialShare": false,
+    "widgets": [],
+    "w2nEnv": {
+        "appClipResolveBaseUrl": "clip.webtonative.com/resolve"
+    },
+    "platform": "ios",
+    "addonsLength": 0,
+    "deltaTime": 0
+}

@@ -1,0 +1,18 @@
+{
+  "hosting": {
+    "site": "geturnetapp",
+    "public": "public",
+    "cleanUrls": false,
+    "trailingSlash": false,
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**", "build.py", "articles2.py", "articles3.py", "__pycache__/**"],
+    "headers": [
+      {
+        "source": "**/*.@(js|css)",
+        "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }]
+      }
+    ],
+    "rewrites": [
+      { "source": "**", "destination": "/404.html" }
+    ]
+  }
+}

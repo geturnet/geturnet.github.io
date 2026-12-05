@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Akses cepat situs Geturnet dan kode sumber proyek. Buka, clone, atau unduh repositori.">
+  <meta name="theme-color" content="#0b6b53">
+  <link rel="canonical" href="https://geturnet.github.io/deploy.html">
+  <title>Akses Proyek Geturnet</title>
+  <style>
+    :root{color-scheme:light dark;--bg:#f4f7f5;--card:#fff;--ink:#17231e;--muted:#607169;--green:#087653;--line:#dce7e1}
+    @media(prefers-color-scheme:dark){:root{--bg:#101713;--card:#18221c;--ink:#edf5ef;--muted:#b0beb5;--green:#67d3a6;--line:#34443a}}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+    main{width:min(760px,calc(100% - 32px));margin:8vh auto}.brand{color:var(--green);font-weight:800;letter-spacing:.08em;text-decoration:none}
+    .panel{margin-top:24px;padding:clamp(24px,5vw,44px);background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:0 12px 40px #0000000c}
+    h1{margin:.4em 0;font-size:clamp(2rem,7vw,3rem);line-height:1.1}p{color:var(--muted)}.actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:28px 0}
+    .button{display:flex;min-height:54px;align-items:center;justify-content:center;padding:12px 18px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-weight:700;text-decoration:none;cursor:pointer}
+    .button.primary{background:var(--green);border-color:var(--green);color:#fff}.button:hover{filter:brightness(.94)}.hint{padding:14px;border:1px solid var(--line);border-radius:12px;overflow-wrap:anywhere}
+    code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}footer{margin-top:24px;color:var(--muted);font-size:.9rem}
+  </style>
+</head>
+<body>
+  <main>
+    <a class="brand" href="https://geturnet.github.io/">GETURNET</a>
+    <section class="panel" aria-labelledby="title">
+      <h1 id="title">Akses proyek</h1>
+      <p>Tombol cepat untuk membuka situs Geturnet, melihat kode sumber, meng-clone repositori, atau mengunduh salinan ZIP.</p>
+      <div class="actions">
+        <a class="button primary" href="https://geturnet.github.io/" target="_blank" rel="noopener">Buka situs / Deploy</a>
+        <a class="button" href="https://github.com/geturnet/geturnet.github.io" target="_blank" rel="noopener">Buka repositori</a>
+        <button class="button" id="cloneButton" type="button">Salin perintah Clone</button>
+        <a class="button" href="https://github.com/geturnet/geturnet.github.io/archive/refs/heads/copilot/islamic-webview-app.zip">Unduh berkas proyek (.zip)</a>
+      </div>
+      <div class="hint"><strong>Perintah clone</strong><br><code id="cloneCommand">git clone https://github.com/geturnet/geturnet.github.io.git</code></div>
+      <p id="status" role="status" aria-live="polite"></p>
+      <p><strong>Catatan:</strong> tombol “Buka situs / Deploy” membuka versi situs yang saat ini terbit. Tombol ini tidak memicu deployment baru; deployment tetap mengikuti pengaturan GitHub Pages atau Firebase Hosting.</p>
+    </section>
+    <footer>Geturnet · ISLAMIC — Portal berita dan konten statis</footer>
+  </main>
+  <script>
+    // Salin perintah clone supaya mudah dijalankan di terminal.
+    document.getElementById('cloneButton').addEventListener('click', async function () {
+      const command = document.getElementById('cloneCommand').textContent;
+      const status = document.getElementById('status');
+      try {
+        await navigator.clipboard.writeText(command);
+        status.textContent = 'Perintah clone berhasil disalin.';
+      } catch (_) {
+        status.textContent = 'Salin perintah ini secara manual: ' + command;
+      }
+    });
+  </script>
+</body>
+</html>
